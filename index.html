@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Cálculo</title>
+</head>
+<body>
+  <h2>Formulario de cálculo</h2>
+  
+  <form id="miFormulario">
+    <label for="numero">Ingresa un valor (X):</label>
+    <input type="number" id="numero" required step="any">
+    <button type="submit">Calcular</button>
+  </form>
+  
+  <p id="resultado"></p>
+
+  <script>
+    document.getElementById("miFormulario").addEventListener("submit", function(event){
+      event.preventDefault();
+      let numero = parseFloat(document.getElementById("numero").value);
+      
+      // Y = X * 0.20 * 0.18
+      let Y = numero * 0.20 * 0.18;
+      
+      // Resultado final = X + Y
+      let resultado = numero + Y;
+      
+      document.getElementById("resultado").innerText = 
+        "El resultado es: " + resultado.toFixed(2);
+    });
+  </script>
+</body>
+</html>
